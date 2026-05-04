@@ -54,6 +54,7 @@ class AppConstants {
   // Routes
   static const String splashRoute = '/splash';
   static const String homeRoute = '/home';
+  static const String universitySelectionRoute = '/university';
   static const String gpaRoute = '/gpa';
   static const String cgpaRoute = '/cgpa';
   static const String historyRoute = '/history';

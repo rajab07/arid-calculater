@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../controllers/university_controller.dart';
 import '../../core/constants/app_constants.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -13,13 +14,19 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    _navigateToHome();
+    _navigateToNextScreen();
   }
 
-  void _navigateToHome() async {
+  void _navigateToNextScreen() async {
     await Future.delayed(const Duration(seconds: 2));
     if (!mounted) return;
-    Get.offNamed(AppConstants.homeRoute);
+
+    final controller = Get.find<UniversityController>();
+    if (controller.hasSelected) {
+      Get.offNamed(AppConstants.homeRoute);
+    } else {
+      Get.offNamed(AppConstants.universitySelectionRoute);
+    }
   }
 
   @override

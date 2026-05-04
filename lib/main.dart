@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'controllers/database_controller.dart';
 import 'controllers/gpa_controller.dart';
 import 'controllers/cgpa_controller.dart';
+import 'controllers/university_controller.dart';
 import 'routes/app_routes.dart';
 import 'core/constants/app_constants.dart';
 
@@ -10,6 +11,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   Get.put(DatabaseController());
+  Get.put(UniversityController());
 
   // Controllers
   Get.lazyPut(() => GPAController(Get.find<DatabaseController>()));

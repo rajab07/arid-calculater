@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import '../views/screens/splash_screen.dart';
+import '../views/screens/university_selection_screen.dart';
 import '../views/screens/home_screen.dart';
 import '../views/screens/gpa_screen.dart';
 import '../views/screens/cgpa_screen.dart';
@@ -11,6 +12,10 @@ class AppRoutes {
     GetPage(
       name: AppConstants.splashRoute,
       page: () => const SplashScreen(),
+    ),
+    GetPage(
+      name: AppConstants.universitySelectionRoute,
+      page: () => const UniversitySelectionScreen(),
     ),
     GetPage(
       name: AppConstants.homeRoute,
