@@ -15,17 +15,78 @@ class SubjectCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final percentage = (subject.obtainedMarks / subject.totalMarks) * 100;
-    
+
     return Card(
-      elevation: 2,
-      margin: const EdgeInsets.only(bottom: 8),
+      elevation: 6,
+      shadowColor: _getGradeColor(subject.grade).withOpacity(0.2),
+      margin: const EdgeInsets.only(bottom: 12),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppConstants.cardBorderRadius),
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
+      child: Container(
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(AppConstants.cardBorderRadius),
+          gradient: LinearGradient(
+            colors: Theme.of(context).brightness == Brightness.dark
+                ? [
+                    const Color(0xFF1E293B),
+                    const Color(0xFF334155),
+                  ]
+                : [
+                    Colors.white,
+                    const Color(0xFFF8FAFC),
+                  ],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+        ),
         child: Row(
           children: [
+            // Grade Indicator
+            Container(
+              width: 60,
+              height: 60,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [_getGradeColor(subject.grade), _getGradeColor(subject.grade).withOpacity(0.7)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                    color: _getGradeColor(subject.grade).withOpacity(0.3),
+                    blurRadius: 8,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    subject.grade,
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                  Text(
+                    AppConstants.gradePoints[subject.grade]?.toStringAsFixed(1) ?? '0.0',
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: Colors.white,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(width: 16),
+
             // Subject Info
             Expanded(
               child: Column(
@@ -33,77 +94,90 @@ class SubjectCard extends StatelessWidget {
                 children: [
                   Text(
                     subject.courseName,
-                    style: const TextStyle(
-                      fontSize: 16,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
+                      color: Theme.of(context).brightness == Brightness.dark
+                          ? Colors.white
+                          : Colors.black87,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 8),
                   Row(
                     children: [
+                      Icon(
+                        Icons.book,
+                        size: 16,
+                        color: Theme.of(context).brightness == Brightness.dark
+                            ? Colors.white54
+                            : Colors.black54,
+                      ),
+                      const SizedBox(width: 4),
                       Text(
                         'Credits: ${subject.creditHours}',
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: Colors.grey[600],
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: Theme.of(context).brightness == Brightness.dark
+                              ? Colors.white70
+                              : Colors.black54,
                         ),
                       ),
                       const SizedBox(width: 16),
+                      Icon(
+                        Icons.score,
+                        size: 16,
+                        color: Theme.of(context).brightness == Brightness.dark
+                            ? Colors.white54
+                            : Colors.black54,
+                      ),
+                      const SizedBox(width: 4),
                       Text(
-                        'Marks: ${subject.obtainedMarks}/${subject.totalMarks}',
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: Colors.grey[600],
+                        '${subject.obtainedMarks}/${subject.totalMarks}',
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: Theme.of(context).brightness == Brightness.dark
+                              ? Colors.white70
+                              : Colors.black54,
                         ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      Text(
-                        '${percentage.toStringAsFixed(1)}%',
-                        style: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                        ),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: _getGradeColor(subject.grade).withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: _getGradeColor(subject.grade).withOpacity(0.3),
+                        width: 1,
                       ),
-                      const SizedBox(width: 12),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                        decoration: BoxDecoration(
-                          color: _getGradeColor(subject.grade).withAlpha((0.1 * 255).round()),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Text(
-                          subject.grade,
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                            color: _getGradeColor(subject.grade),
-                          ),
-                        ),
+                    ),
+                    child: Text(
+                      '${percentage.toStringAsFixed(1)}% - Grade ${subject.grade}',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: _getGradeColor(subject.grade),
                       ),
-                    ],
+                    ),
                   ),
                 ],
-              ),
-            ),
-
-            // Grade Points
-            Text(
-              AppConstants.gradePoints[subject.grade]?.toStringAsFixed(2) ?? '0.00',
-              style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: Colors.blue,
               ),
             ),
 
             // Delete Button
             IconButton(
               onPressed: onDelete,
-              icon: const Icon(Icons.delete, color: Colors.red),
+              icon: Icon(
+                Icons.delete_outline,
+                color: Theme.of(context).brightness == Brightness.dark
+                    ? Colors.red.shade300
+                    : Colors.red.shade600,
+              ),
+              style: IconButton.styleFrom(
+                backgroundColor: (Theme.of(context).brightness == Brightness.dark
+                    ? Colors.red.shade300
+                    : Colors.red.shade600).withOpacity(0.1),
+                padding: const EdgeInsets.all(8),
+              ),
             ),
           ],
         ),
@@ -112,24 +186,6 @@ class SubjectCard extends StatelessWidget {
   }
 
   Color _getGradeColor(String grade) {
-    switch (grade) {
-      case 'A':
-      case 'A-':
-        return Colors.green;
-      case 'B+':
-      case 'B':
-      case 'B-':
-        return Colors.blue;
-      case 'C+':
-      case 'C':
-      case 'C-':
-        return Colors.orange;
-      case 'D':
-        return Colors.red;
-      case 'F':
-        return Colors.red;
-      default:
-        return Colors.grey;
-    }
+    return AppConstants.getGradeColor(grade);
   }
 }

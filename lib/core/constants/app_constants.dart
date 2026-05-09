@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 class AppConstants {
   // App Info
   static const String appName = 'Arid GPA Calculator';
@@ -47,6 +49,65 @@ class AppConstants {
   // UI Constants
   static const double defaultPadding = 16.0;
   static const double cardBorderRadius = 12.0;
+
+  // Color Constants
+  static const Color primaryColor = Color(0xFF6366F1);
+  static const Color secondaryColor = Color(0xFFEC4899);
+  static const Color accentColor = Color(0xFF10B981);
+
+  // Grade Colors
+  static const Color gradeAColor = Color(0xFF10B981); // Emerald
+  static const Color gradeBColor = Color(0xFF3B82F6); // Blue
+  static const Color gradeCColor = Color(0xFFF59E0B); // Amber
+  static const Color gradeDColor = Color(0xFFF97316); // Orange
+  static const Color gradeFColor = Color(0xFFEF4444); // Red
+
+  // Background Colors
+  static const Color lightBackground = Color(0xFFF8FAFC);
+  static const Color darkBackground = Color(0xFF0F172A);
+  static const Color lightCardBackground = Color(0xFFFFFFFF);
+  static const Color darkCardBackground = Color(0xFF1E293B);
+
+  // Get grade color based on grade string
+  static Color getGradeColor(String grade) {
+    switch (grade) {
+      case 'A':
+      case 'A-':
+        return gradeAColor;
+      case 'B+':
+      case 'B':
+      case 'B-':
+        return gradeBColor;
+      case 'C+':
+      case 'C':
+      case 'C-':
+        return gradeCColor;
+      case 'D':
+        return gradeDColor;
+      case 'F':
+        return gradeFColor;
+      default:
+        return gradeFColor;
+    }
+  }
+
+  // Get grade color based on GPA value
+  static Color getGradeColorFromGPA(double gpa) {
+    if (gpa >= 3.5) return gradeAColor;
+    if (gpa >= 3.0) return gradeBColor;
+    if (gpa >= 2.5) return gradeCColor;
+    if (gpa >= 2.0) return gradeDColor;
+    return gradeFColor;
+  }
+
+  // Get grade letter based on GPA value
+  static String getGradeFromGPA(double gpa) {
+    if (gpa >= 3.5) return 'A';
+    if (gpa >= 3.0) return 'B';
+    if (gpa >= 2.5) return 'C';
+    if (gpa >= 2.0) return 'D';
+    return 'F';
+  }
 
   // Database
   static const String databaseName = 'gpa_calculator.db';
